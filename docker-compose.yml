@@ -1,0 +1,10 @@
+services:
+  witchmail:
+    build: .
+    image: witchmail:local
+    container_name: witchmail
+    ports:
+      - "127.0.0.1:7777:7777"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

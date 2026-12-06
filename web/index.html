@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Witchmail — CTF deploy console</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#09090b"/>
+<link rel="icon" href="/witchmail.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<header class="topbar">
+	<div class="brand">
+		<img src="/witchmail.svg" class="brand-logo" alt=""/>
+		<span class="brand-name">WITCHMAIL</span>
+		<span class="brand-sep">/</span>
+		<span class="brand-tag">DEPLOY CONSOLE</span>
+	</div>
+	<div class="top-right">
+		<span class="pill-accent">LOCAL</span>
+		<span class="pill">v0.1</span>
+	</div>
+</header>
+
+<div class="shell">
+	<aside class="rail">
+		<div class="rail-head">
+			<span>Targets</span>
+			<button id="addTarget" class="icon-btn" title="New target">+</button>
+		</div>
+		<div id="targetList" class="target-list"></div>
+		<div class="rail-foot">SSH or local shell · creds stay on disk</div>
+	</aside>
+
+	<main class="main">
+		<div class="page-head">
+			<div>
+				<h1 id="pageTitle">Deploy</h1>
+				<div id="pageSub" class="muted">select a target on the left</div>
+			</div>
+			<div class="tabs" id="tabs">
+				<button class="tab active" data-tab="deploy">Deploy</button>
+				<button class="tab" data-tab="services">Services</button>
+				<button class="tab" data-tab="console">Console</button>
+			</div>
+		</div>
+
+		<section id="tab-deploy" class="tab-panel">
+			<div class="cards">
+				<article class="card">
+					<header class="card-head">
+						<div class="card-icon blue"><i>◈</i></div>
+						<div>
+							<h2>Packmate</h2>
+							<p>Traffic analyzer. Classic or Spider UI, build on the box or pull the image.</p>
+						</div>
+					</header>
+					<div class="grid two">
+						<label>UI
+							<select id="pmVariant">
+								<option value="spider">Spider (black/blue)</option>
+								<option value="classic">Classic</option>
+							</select>
+						</label>
+						<label>Web port
+							<input id="pmPort" type="number" value="65000" min="1" max="65535"/>
+						</label>
+						<label>Game interface
+							<input id="pmIface" placeholder="game" value="game"/>
+						</label>
+						<label>Local IP
+							<input id="pmLocalIp" placeholder="10.20.1.1"/>
+						</label>
+						<label>Web login
+							<input id="pmLogin" placeholder="admin"/>
+						</label>
+						<label>Web password
+							<input id="pmPassword" type="password" placeholder="strong password"/>
+						</label>
+					</div>
+					<label class="check"><input id="pmPrebuilt" type="checkbox"/> pull prebuilt image (no build)</label>
+					<div class="row">
+						<label class="grow">Install dir
+							<input id="pmDir" placeholder="/opt/packmate"/>
+						</label>
+					</div>
+					<div class="actions">
+						<button class="btn primary" id="deployPackmate">Deploy Packmate</button>
+					</div>
+				</article>
+
+				<article class="card">
+					<header class="card-head">
+						<div class="card-icon purple"><i>⚑</i></div>
+						<div>
+							<h2>CulhwchFarm</h2>
+							<p>Flag farm with dashboard on :8893. Password is set in compose.yml.</p>
+						</div>
+					</header>
+					<div class="grid two">
+						<label>Dashboard password
+							<input id="farmPass" type="text" placeholder="auto-generate if empty"/>
+						</label>
+						<label>Install dir
+							<input id="farmDir" placeholder="/opt/CulhwchFarm"/>
+						</label>
+					</div>
+					<div class="actions">
+						<button class="btn primary" id="deployFarm">Deploy Farm</button>
+					</div>
+				</article>
+
+				<article class="card">
+					<header class="card-head">
+						<div class="card-icon green"><i>⌁</i></div>
+						<div>
+							<h2>Foxy</h2>
+							<p>Service inventory and archive helper. Installs git/curl/netcat on the box.</p>
+						</div>
+					</header>
+					<div class="grid two">
+						<label>Install dir
+							<input id="foxyDir" placeholder="/opt/foxy"/>
+						</label>
+					</div>
+					<div class="actions">
+						<button class="btn primary" id="deployFoxy">Install Foxy</button>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<section id="tab-services" class="tab-panel hidden">
+			<div class="card">
+				<header class="card-head">
+					<div class="card-icon blue"><i>⌕</i></div>
+					<div>
+						<h2>Services</h2>
+						<p>Reads compose files on the target, extracts published host ports and probes them.</p>
+					</div>
+				</header>
+				<div class="row">
+					<label class="grow">Services directory
+						<input id="svcDir" placeholder="/opt/services"/>
+					</label>
+					<button class="btn" id="scanServices">Scan</button>
+					<button class="btn" id="archiveServices">Archive &amp; download</button>
+				</div>
+				<div id="servicesResult" class="services-result muted">No scan yet.</div>
+			</div>
+		</section>
+
+		<section id="tab-console" class="tab-panel hidden">
+			<div class="card console-card">
+				<header class="card-head">
+					<div class="card-icon gray"><i>›_</i></div>
+					<div>
+						<h2>Console</h2>
+						<p id="consoleStatus">idle</p>
+					</div>
+					<button class="btn ghost" id="clearConsole">Clear</button>
+				</header>
+				<pre id="consoleLog" class="console"></pre>
+			</div>
+		</section>
+	</main>
+</div>
+
+<div id="targetModal" class="modal-backdrop hidden">
+	<div class="modal">
+		<header class="modal-head">
+			<h2 id="modalTitle">New target</h2>
+			<button class="icon-btn" id="closeModal">×</button>
+		</header>
+		<div class="modal-body">
+			<div class="grid two">
+				<label>Name
+					<input id="tName" placeholder="vulnbox"/>
+				</label>
+				<label>Mode
+					<select id="tMode">
+						<option value="ssh">SSH</option>
+						<option value="local">Local shell</option>
+					</select>
+				</label>
+			</div>
+			<div class="grid three ssh-only">
+				<label>Host
+					<input id="tHost" placeholder="10.10.10.5"/>
+				</label>
+				<label>Port
+					<input id="tPort" type="number" value="22"/>
+				</label>
+				<label>User
+					<input id="tUser" placeholder="root"/>
+				</label>
+			</div>
+			<div class="grid two ssh-only">
+				<label>Password
+					<input id="tPassword" type="password" placeholder="leave empty for key auth"/>
+				</label>
+				<label>Key path (local to witchmail)
+					<input id="tKey" placeholder="C:/Users/me/.ssh/id_ed25519"/>
+				</label>
+			</div>
+			<label class="check"><input id="tSudo" type="checkbox"/> use sudo -n for privileged commands</label>
+		</div>
+		<footer class="modal-foot">
+			<button class="btn danger" id="deleteTarget">Delete</button>
+			<button class="btn ghost" id="testTarget">Test connection</button>
+			<div class="spacer"></div>
+			<button class="btn ghost" id="cancelModal">Cancel</button>
+			<button class="btn primary" id="saveTarget">Save</button>
+		</footer>
+	</div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>

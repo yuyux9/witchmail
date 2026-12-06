@@ -1,0 +1,5 @@
+/witchmail.exe
+/data/
+/downloads/
+*.log
+.DS_Store

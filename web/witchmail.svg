@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#07070a"/>
+			<stop offset="1" stop-color="#0c0f16"/>
+		</linearGradient>
+	</defs>
+	<rect width="128" height="128" rx="26" fill="url(#bg)"/>
+	<rect x="1" y="1" width="126" height="126" rx="25" stroke="#26262e" stroke-width="2"/>
+
+	<!-- witch hat -->
+	<g stroke="#f4f4f5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+		<path d="M38 58 L64 18 L90 58" fill="#111827"/>
+		<path d="M26 62 C42 54 86 54 102 62" />
+	</g>
+	<path d="M50 54 L78 54" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+	<circle cx="84" cy="30" r="3" fill="#3b82f6"/>
+
+	<!-- envelope -->
+	<g>
+		<rect x="30" y="66" width="68" height="44" rx="6" fill="#0e1420" stroke="#f4f4f5" stroke-width="4"/>
+		<path d="M33 70 L64 92 L95 70" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M33 106 L52 88 M95 106 L76 88" stroke="#f4f4f5" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+	</g>
+</svg>
