@@ -13,13 +13,42 @@ Witchmail itself runs on Linux, macOS and Windows (single Go binary or Docker).
 SSH targets are POSIX boxes; local-shell mode uses `bash`/`sh`, and on Windows
 it needs Git Bash (`WITCHMAIL_SHELL` can point to any POSIX shell).
 
-## Run
+## Install
+
+### One-liner (Linux / macOS / WSL / Git Bash)
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/yuyux9/witchmail/main/install.sh | sh
+```
+
+Downloads the latest release binary into `~/.local/bin`. No release or no Go
+on the machine? Use the source build, which **installs the Go toolchain
+automatically** when it is missing:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yuyux9/witchmail/main/install.sh | sh -s -- --source
+```
+
+### Go install
+
+```bash
+go install github.com/yuyux9/witchmail@latest
+```
+
+The web UI is embedded, the result is a single binary.
+
+### Releases
+
+Prebuilt binaries for Linux (amd64/arm64), macOS (amd64/arm64) and Windows
+(amd64) are published on the
+[releases page](https://github.com/yuyux9/witchmail/releases).
+
+### Run
+
+```bash
+witchmail -listen 127.0.0.1:7777
+# or from a checkout
 go run . -listen 127.0.0.1:7777
-# or
-go build -o witchmail .
-./witchmail -listen 127.0.0.1:7777
 ```
 
 Open <http://127.0.0.1:7777>, add a target (SSH credentials or local mode),

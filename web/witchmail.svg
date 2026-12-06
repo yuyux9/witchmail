@@ -2,9 +2,9 @@
 	<defs>
 		<linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
 			<stop offset="0" stop-color="#07070a"/>
-			<stop offset="1" stop-color="#0d1220"/>
+			<stop offset="1" stop-color="#0c1018"/>
 		</linearGradient>
-		<linearGradient id="hat" x1="64" y1="12" x2="64" y2="66" gradientUnits="userSpaceOnUse">
+		<linearGradient id="hoodline" x1="64" y1="30" x2="64" y2="116" gradientUnits="userSpaceOnUse">
 			<stop offset="0" stop-color="#ffffff"/>
 			<stop offset="1" stop-color="#b9c9e6"/>
 		</linearGradient>
@@ -13,28 +13,51 @@
 	<rect width="128" height="128" rx="26" fill="url(#bg)"/>
 	<rect x="1" y="1" width="126" height="126" rx="25" stroke="#26262e" stroke-width="2"/>
 
-	<!-- crescent -->
-	<path d="M103 20a12 12 0 1 0 9 20 14 14 0 0 1-9-20z" fill="#3b82f6" opacity="0.9"/>
+	<!-- horns -->
+	<g fill="#0d1420" stroke="#f4f4f5" stroke-width="3.4" stroke-linejoin="round">
+		<path d="M47 42 C40 30 34 18 33 9 C40 15 49 25 55 36"/>
+		<path d="M81 42 C88 30 94 18 95 9 C88 15 79 25 73 36"/>
+	</g>
+	<g stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round">
+		<path d="M45 39 L50 36"/>
+		<path d="M83 39 L78 36"/>
+	</g>
+
+	<!-- hood -->
+	<path d="M33 116 C27 80 35 43 64 31 C93 43 101 80 95 116"
+		  fill="#0d1421" stroke="url(#hoodline)" stroke-width="3.6" stroke-linejoin="round"/>
+
+	<!-- hair curtains -->
+	<g stroke="#f4f4f5" stroke-width="2.6" stroke-linecap="round" opacity="0.85">
+		<path d="M47 55 C41 72 42 94 48 108"/>
+		<path d="M81 55 C87 72 86 94 80 108"/>
+	</g>
+
+	<!-- face -->
+	<path d="M45 58 C45 44 53 37 64 37 C75 37 83 44 83 58 L81 86 C78 101 70 109 64 109 C58 109 50 101 47 86 Z"
+		  fill="#0a0d14" stroke="#3b82f6" stroke-width="2.2"/>
+
+	<!-- forehead sigil -->
+	<path d="M64 45 L68 51 L64 57 L60 51 Z" fill="#3b82f6" opacity="0.95"/>
+
+	<!-- eyes -->
+	<path d="M51 64 L60 61 L58 68 L52 69 Z" fill="#3b82f6"/>
+	<path d="M77 64 L68 61 L70 68 L76 69 Z" fill="#3b82f6"/>
+	<circle cx="59.4" cy="64.2" r="1.1" fill="#dbeafe"/>
+	<circle cx="68.6" cy="64.2" r="1.1" fill="#dbeafe"/>
+
+	<!-- nose + lips -->
+	<path d="M64 73 L62 79 L66 79" stroke="#f4f4f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+	<path d="M58 86 Q64 90 70 86" stroke="#f4f4f5" stroke-width="2.4" stroke-linecap="round"/>
+	<path d="M64 90 L64 94" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+
+	<!-- hood trim + collar -->
+	<path d="M40 45 C47 35 55 31 64 31 C73 31 81 35 88 45" stroke="#3b82f6" stroke-width="2.2" opacity="0.6"/>
+	<path d="M39 116 C46 105 54 101 64 101 C74 101 82 105 89 116" stroke="url(#hoodline)" stroke-width="3" stroke-linecap="round"/>
 
 	<!-- sparkles -->
 	<g fill="#3b82f6">
-		<path d="M24 20l1.6 4.4L30 26l-4.4 1.6L24 32l-1.6-4.4L18 26l4.4-1.6z"/>
-		<path d="M108 94l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2z" opacity="0.8"/>
-		<path d="M20 92l0.9 2.5 2.5 0.9-2.5 0.9-0.9 2.5-0.9-2.5-2.5-0.9 2.5-0.9z" opacity="0.6"/>
-	</g>
-
-	<!-- witch hat -->
-	<path d="M40 63 L64 14 L88 63" fill="#101827" stroke="url(#hat)" stroke-width="4.5" stroke-linejoin="round"/>
-	<path d="M25 65 C43 57 85 57 103 65" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round"/>
-	<path d="M46 56 L82 56" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
-	<rect x="60" y="52" width="8" height="8" rx="1.5" fill="#0b0f17" stroke="#3b82f6" stroke-width="2.5"/>
-
-	<!-- envelope -->
-	<g>
-		<rect x="30" y="70" width="68" height="42" rx="6" fill="#0e1420" stroke="#f4f4f5" stroke-width="4.5"/>
-		<path d="M34 75 L64 97 L94 75" stroke="#3b82f6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-		<rect x="30" y="70" width="68" height="42" rx="6" fill="none" stroke="#f4f4f5" stroke-width="4.5"/>
-		<circle cx="64" cy="95" r="7" fill="#3b82f6" stroke="#0b0f17" stroke-width="2"/>
-		<path d="M64 91l1.1 2.7 2.9 0.3-2.1 2 0.5 2.9-2.4-1.5-2.4 1.5 0.5-2.9-2.1-2 2.9-0.3z" fill="#ffffff"/>
+		<path d="M22 28l1.4 3.8 3.8 1.4-3.8 1.4L22 38l-1.4-3.4-3.8-1.4 3.8-1.4z" opacity="0.9"/>
+		<path d="M104 88l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z" opacity="0.7"/>
 	</g>
 </svg>

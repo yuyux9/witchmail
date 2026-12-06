@@ -3,3 +3,5 @@
 /downloads/
 *.log
 .DS_Store
+
+/dist/

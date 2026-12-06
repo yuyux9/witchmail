@@ -1,4 +1,4 @@
-module witchmail
+module github.com/yuyux9/witchmail
 
 go 1.26.0
 

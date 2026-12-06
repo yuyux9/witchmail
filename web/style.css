@@ -61,17 +61,33 @@ a { color: var(--accent); }
 .brand-tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; color: var(--accent); }
 
 .top-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
-.pill {
+.top-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
 	font-family: var(--mono);
 	font-size: 10px;
-	letter-spacing: 0.08em;
-	padding: 3px 8px;
-	border: 1px solid var(--border);
-	border-radius: 999px;
-	color: var(--mute);
-	background: var(--surface);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--dim);
 }
-.pill-accent { color: var(--accent); border-color: rgba(59, 130, 246, 0.35); background: var(--accent-soft); }
+
+.status-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
+}
+
+.top-version {
+	font-family: var(--mono);
+	font-size: 10px;
+	color: var(--mute);
+	border-left: 1px solid var(--border);
+	padding-left: 10px;
+	margin-left: 2px;
+}
 
 /* shell */
 .shell { display: flex; padding-top: 56px; min-height: 100vh; }
