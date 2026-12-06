@@ -20,6 +20,53 @@ func step(ctx context.Context, r Runner, j *Job, cmd string) error {
 	return err
 }
 
+const ensureDockerScript = `set -e
+if ! command -v docker >/dev/null 2>&1; then
+  echo "docker not found, installing..."
+  if command -v apt-get >/dev/null 2>&1; then
+    apt-get update
+    apt-get install -y docker.io docker-compose-v2 || apt-get install -y docker.io docker-compose
+  elif command -v dnf >/dev/null 2>&1; then
+    dnf install -y docker docker-compose-plugin || dnf install -y docker docker-compose
+  elif command -v yum >/dev/null 2>&1; then
+    yum install -y docker docker-compose-plugin || yum install -y docker docker-compose
+  elif command -v pacman >/dev/null 2>&1; then
+    pacman -Sy --noconfirm docker docker-compose
+  elif command -v curl >/dev/null 2>&1; then
+    curl -fsSL https://get.docker.com | sh
+  else
+    echo "docker is not installed and no supported package manager was found" >&2
+    exit 1
+  fi
+fi
+command -v docker >/dev/null 2>&1 || { echo "docker install failed" >&2; exit 1; }
+
+if ! docker compose version >/dev/null 2>&1 && ! command -v docker-compose >/dev/null 2>&1; then
+  echo "docker compose not found, installing..."
+  if command -v apt-get >/dev/null 2>&1; then
+    apt-get install -y docker-compose-v2 || apt-get install -y docker-compose || true
+  elif command -v dnf >/dev/null 2>&1; then
+    dnf install -y docker-compose-plugin || true
+  elif command -v yum >/dev/null 2>&1; then
+    yum install -y docker-compose-plugin || true
+  elif command -v pacman >/dev/null 2>&1; then
+    pacman -Sy --noconfirm docker-compose || true
+  fi
+fi
+
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl enable --now docker >/dev/null 2>&1 || true
+fi
+
+if docker compose version >/dev/null 2>&1; then
+  echo "compose: v2"
+elif command -v docker-compose >/dev/null 2>&1; then
+  echo "compose: legacy"
+else
+  echo "docker compose is unavailable; install docker-compose-v2 or docker-compose" >&2
+  exit 1
+fi`
+
 func deployPackmate(ctx context.Context, r Runner, t Target, req deployRequest, j *Job) error {
 	dir := req.Dir
 	if dir == "" {
@@ -83,17 +130,7 @@ PACKMATE_IMAGE=%s
 		return err
 	}
 
-	ensureDocker := `set -e
-if ! command -v docker >/dev/null 2>&1; then
-  if command -v apt-get >/dev/null 2>&1; then
-    apt-get update
-    apt-get install -y docker.io docker-compose-v2 || apt-get install -y docker.io docker-compose
-  else
-    echo "docker is not installed and apt-get is unavailable"; exit 1
-  fi
-fi
-if docker compose version >/dev/null 2>&1; then echo "compose: v2"; else echo "compose: legacy"; fi`
-	if err := step(ctx, r, j, sudoPrefix(t)+"bash -lc "+shellQuote(ensureDocker)); err != nil {
+	if err := step(ctx, r, j, sudoPrefix(t)+"bash -lc "+shellQuote(ensureDockerScript)); err != nil {
 		return err
 	}
 
@@ -146,11 +183,20 @@ grep -n "SERVER_PASSWORD" compose.yml`, shellQuote(dir), password)
 		return err
 	}
 
+	if err := step(ctx, r, j, sudoPrefix(t)+"bash -lc "+shellQuote(ensureDockerScript)); err != nil {
+		return err
+	}
+
 	compose := fmt.Sprintf(`set -e
-cd %s
-if docker compose version >/dev/null 2>&1; then DC="docker compose"; else DC="docker-compose -f compose.yml"; fi
-$DC up --build -d
-$DC ps`, shellQuote(dir))
+cd %[1]s
+file=""
+for f in compose.yml compose.yaml docker-compose.yml docker-compose.yaml; do
+  if [ -f "$f" ]; then file="$f"; break; fi
+done
+if [ -z "$file" ]; then echo "no compose file found in $(pwd)" >&2; exit 1; fi
+if docker compose version >/dev/null 2>&1; then DC="docker compose"; else DC="docker-compose"; fi
+$DC -f "$file" up --build -d
+$DC -f "$file" ps`, shellQuote(dir))
 	if err := step(ctx, r, j, sudoPrefix(t)+"bash -lc "+shellQuote(compose)); err != nil {
 		return err
 	}
