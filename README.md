@@ -18,15 +18,18 @@ it needs Git Bash (`WITCHMAIL_SHELL` can point to any POSIX shell).
 ### One-liner (Linux / macOS / WSL / Git Bash)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/yuyux9/witchmail/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/yuyux9/witchmail/main/install.sh | bash
 ```
 
 Downloads the latest release binary into `~/.local/bin`. No release or no Go
 on the machine? Use the source build, which **installs the Go toolchain
 automatically** when it is missing:
 
+Pipe into `bash`, not `sh`: on Debian/Ubuntu `/bin/sh` is dash, which cannot
+parse the bash-based installer. (`sh` is fine only where `/bin/sh` is bash.)
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/yuyux9/witchmail/main/install.sh | sh -s -- --source
+curl -fsSL https://raw.githubusercontent.com/yuyux9/witchmail/main/install.sh | bash -s -- --source
 ```
 
 ### Go install
