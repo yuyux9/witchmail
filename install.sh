@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 #
 # witchmail installer
-#   curl -fsSL https://raw.githubusercontent.com/yuyux9/witchmail/main/install.sh | sh
-#   ... | sh -s -- --source    # force a source build (installs Go if needed)
+#   curl -fsSL https://raw.githubusercontent.com/yuyux9/witchmail/main/install.sh | bash
+#   ... | bash -s -- --source  # force a source build (installs Go if needed)
 #
-set -euo pipefail
+# Deliberately POSIX: `sh` on Debian/Ubuntu is dash, which has no
+# `set -o pipefail`. Keep this file free of bashisms so `| sh` also works.
+set -eu
 
 REPO="yuyux9/witchmail"
 BIN_DIR="${WITCHMAIL_BIN_DIR:-$HOME/.local/bin}"
@@ -57,8 +59,11 @@ install_go() {
 	case "$os" in
 		linux|darwin)
 			need tar
+			tmp_go="$(mktemp -d)"
 			curl -fsSL "https://go.dev/dl/${go_version}.${os}-${arch}.tar.gz" \
-				| tar -xz -C "$HOME/.local"
+				-o "${tmp_go}/go.tar.gz" || die "failed to download Go"
+			tar -xzf "${tmp_go}/go.tar.gz" -C "$HOME/.local"
+			rm -rf "$tmp_go"
 			;;
 		windows)
 			need unzip
