@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"runtime"
 	"strings"
 	"sync"
 	"time"
@@ -23,8 +24,48 @@ type Runner interface {
 
 type localRunner struct{}
 
+func shellCommand(ctx context.Context, cmd string) *exec.Cmd {
+	return exec.CommandContext(ctx, localShell(), "-c", cmd)
+}
+
+var (
+	localShellOnce sync.Once
+	localShellPath string
+)
+
+// localShell finds a POSIX shell for local mode. Linux and macOS use bash or sh;
+// Windows needs Git Bash (or WITCHMAIL_SHELL pointing to a POSIX shell).
+func localShell() string {
+	localShellOnce.Do(func() {
+		if override := os.Getenv("WITCHMAIL_SHELL"); override != "" {
+			localShellPath = override
+			return
+		}
+		candidates := []string{"bash", "/bin/bash", "/usr/bin/bash", "/usr/local/bin/bash", "/opt/homebrew/bin/bash"}
+		if runtime.GOOS == "windows" {
+			candidates = append(candidates,
+				`C:\Program Files\Git\bin\bash.exe`,
+				`C:\Program Files\Git\usr\bin\bash.exe`)
+		}
+		for _, candidate := range candidates {
+			if path, err := exec.LookPath(candidate); err == nil {
+				localShellPath = path
+				return
+			}
+		}
+		for _, candidate := range []string{"sh", "/bin/sh"} {
+			if path, err := exec.LookPath(candidate); err == nil {
+				localShellPath = path
+				return
+			}
+		}
+		localShellPath = "sh"
+	})
+	return localShellPath
+}
+
 func (l *localRunner) RunStream(ctx context.Context, cmd string, onLine func(string)) error {
-	c := exec.CommandContext(ctx, "bash", "-lc", cmd)
+	c := shellCommand(ctx, cmd)
 	stdout, err := c.StdoutPipe()
 	if err != nil {
 		return err
@@ -53,7 +94,7 @@ func (l *localRunner) RunStream(ctx context.Context, cmd string, onLine func(str
 }
 
 func (l *localRunner) RunBytes(ctx context.Context, cmd string) ([]byte, error) {
-	c := exec.CommandContext(ctx, "bash", "-lc", cmd)
+	c := shellCommand(ctx, cmd)
 	var buf strings.Builder
 	c.Stdout = &buf
 	c.Stderr = os.Stderr
@@ -67,7 +108,7 @@ func (l *localRunner) RunToFile(ctx context.Context, cmd, path string) error {
 		return err
 	}
 	defer f.Close()
-	c := exec.CommandContext(ctx, "bash", "-lc", cmd)
+	c := shellCommand(ctx, cmd)
 	c.Stdout = f
 	c.Stderr = os.Stderr
 	return c.Run()

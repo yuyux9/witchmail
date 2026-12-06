@@ -6,9 +6,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="theme-color" content="#09090b"/>
 <link rel="icon" href="/witchmail.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" href="/favicon-32x32.png" type="image/png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="stylesheet" href="/style.css"/>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+	<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+	<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+	<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.9.7-2.2-.1-3-.8-.8-2.1-.8-2.9 0z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2a12.9 12.9 0 0 1-6.1 11A22 22 0 0 1 12 15z"/><path d="M9 12H4s.6-3.3 2-4.5c1.5-1.3 5 0 5 0M12 15v5s3.3-.6 4.5-2c1.3-1.5 0-5 0-5"/></symbol>
+	<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></symbol>
+	<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 13h4"/></symbol>
+	<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+	<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></symbol>
+	<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4M4 4h12l-2 4h6l-2 4H4"/></symbol>
+	<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+	<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
+	<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+	<symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+	<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></symbol>
+</svg>
 <header class="topbar">
 	<div class="brand">
 		<img src="/witchmail.svg" class="brand-logo" alt=""/>
@@ -26,7 +44,7 @@
 	<aside class="rail">
 		<div class="rail-head">
 			<span>Targets</span>
-			<button id="addTarget" class="icon-btn" title="New target">+</button>
+			<button id="addTarget" class="icon-btn" title="New target"><svg class="icon"><use href="#i-plus"/></svg></button>
 		</div>
 		<div id="targetList" class="target-list"></div>
 		<div class="rail-foot">SSH or local shell · creds stay on disk</div>
@@ -39,9 +57,9 @@
 				<div id="pageSub" class="muted">select a target on the left</div>
 			</div>
 			<div class="tabs" id="tabs">
-				<button class="tab active" data-tab="deploy">Deploy</button>
-				<button class="tab" data-tab="services">Services</button>
-				<button class="tab" data-tab="console">Console</button>
+				<button class="tab active" data-tab="deploy"><svg class="icon"><use href="#i-rocket"/></svg>Deploy</button>
+				<button class="tab" data-tab="services"><svg class="icon"><use href="#i-search"/></svg>Services</button>
+				<button class="tab" data-tab="console"><svg class="icon"><use href="#i-terminal"/></svg>Console</button>
 			</div>
 		</div>
 
@@ -49,7 +67,7 @@
 			<div class="cards">
 				<article class="card">
 					<header class="card-head">
-						<div class="card-icon blue"><i>◈</i></div>
+						<div class="card-icon blue"><svg class="icon"><use href="#i-server"/></svg></div>
 						<div>
 							<h2>Packmate</h2>
 							<p>Traffic analyzer. Classic or Spider UI, build on the box or pull the image.</p>
@@ -85,13 +103,13 @@
 						</label>
 					</div>
 					<div class="actions">
-						<button class="btn primary" id="deployPackmate">Deploy Packmate</button>
+						<button class="btn primary" id="deployPackmate"><svg class="icon"><use href="#i-rocket"/></svg>Deploy Packmate</button>
 					</div>
 				</article>
 
 				<article class="card">
 					<header class="card-head">
-						<div class="card-icon purple"><i>⚑</i></div>
+						<div class="card-icon purple"><svg class="icon"><use href="#i-flag"/></svg></div>
 						<div>
 							<h2>CulhwchFarm</h2>
 							<p>Flag farm with dashboard on :8893. Password is set in compose.yml.</p>
@@ -106,13 +124,13 @@
 						</label>
 					</div>
 					<div class="actions">
-						<button class="btn primary" id="deployFarm">Deploy Farm</button>
+						<button class="btn primary" id="deployFarm"><svg class="icon"><use href="#i-rocket"/></svg>Deploy Farm</button>
 					</div>
 				</article>
 
 				<article class="card">
 					<header class="card-head">
-						<div class="card-icon green"><i>⌁</i></div>
+						<div class="card-icon green"><svg class="icon"><use href="#i-search"/></svg></div>
 						<div>
 							<h2>Foxy</h2>
 							<p>Service inventory and archive helper. Installs git/curl/netcat on the box.</p>
@@ -124,7 +142,7 @@
 						</label>
 					</div>
 					<div class="actions">
-						<button class="btn primary" id="deployFoxy">Install Foxy</button>
+						<button class="btn primary" id="deployFoxy"><svg class="icon"><use href="#i-rocket"/></svg>Install Foxy</button>
 					</div>
 				</article>
 			</div>
@@ -143,8 +161,8 @@
 					<label class="grow">Services directory
 						<input id="svcDir" placeholder="/opt/services"/>
 					</label>
-					<button class="btn" id="scanServices">Scan</button>
-					<button class="btn" id="archiveServices">Archive &amp; download</button>
+					<button class="btn" id="scanServices"><svg class="icon"><use href="#i-search"/></svg>Scan</button>
+					<button class="btn" id="archiveServices"><svg class="icon"><use href="#i-archive"/></svg>Archive &amp; download</button>
 				</div>
 				<div id="servicesResult" class="services-result muted">No scan yet.</div>
 			</div>
@@ -153,12 +171,12 @@
 		<section id="tab-console" class="tab-panel hidden">
 			<div class="card console-card">
 				<header class="card-head">
-					<div class="card-icon gray"><i>›_</i></div>
+					<div class="card-icon gray"><svg class="icon"><use href="#i-terminal"/></svg></div>
 					<div>
 						<h2>Console</h2>
 						<p id="consoleStatus">idle</p>
 					</div>
-					<button class="btn ghost" id="clearConsole">Clear</button>
+					<button class="btn ghost" id="clearConsole"><svg class="icon"><use href="#i-trash"/></svg>Clear</button>
 				</header>
 				<pre id="consoleLog" class="console"></pre>
 			</div>
@@ -170,7 +188,7 @@
 	<div class="modal">
 		<header class="modal-head">
 			<h2 id="modalTitle">New target</h2>
-			<button class="icon-btn" id="closeModal">×</button>
+			<button class="icon-btn" id="closeModal" title="Close"><svg class="icon"><use href="#i-x"/></svg></button>
 		</header>
 		<div class="modal-body">
 			<div class="grid two">
@@ -206,11 +224,11 @@
 			<label class="check"><input id="tSudo" type="checkbox"/> use sudo -n for privileged commands</label>
 		</div>
 		<footer class="modal-foot">
-			<button class="btn danger" id="deleteTarget">Delete</button>
-			<button class="btn ghost" id="testTarget">Test connection</button>
+			<button class="btn danger" id="deleteTarget"><svg class="icon"><use href="#i-trash"/></svg>Delete</button>
+			<button class="btn ghost" id="testTarget"><svg class="icon"><use href="#i-plug"/></svg>Test connection</button>
 			<div class="spacer"></div>
 			<button class="btn ghost" id="cancelModal">Cancel</button>
-			<button class="btn primary" id="saveTarget">Save</button>
+			<button class="btn primary" id="saveTarget"><svg class="icon"><use href="#i-check"/></svg>Save</button>
 		</footer>
 	</div>
 </div>

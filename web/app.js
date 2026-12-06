@@ -63,7 +63,7 @@ function renderTargets() {
 			<div class="target-row">
 				<span class="target-name">${esc(t.name || t.host || 'target')}</span>
 				<span class="target-mode">${t.mode === 'local' ? 'LOCAL' : 'SSH'}</span>
-				<span class="target-edit icon-btn" data-edit="${esc(t.id)}" title="Edit">⋯</span>
+				<span class="target-edit icon-btn" data-edit="${esc(t.id)}" title="Edit"><svg class="icon"><use href="#i-more"/></svg></span>
 			</div>
 			<div class="target-meta">${esc(where)}</div>
 		</div>`;

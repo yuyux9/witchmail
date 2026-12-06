@@ -7,6 +7,12 @@ services directory, probe published ports and download a services archive.
 
 ![witchmail](web/witchmail.svg)
 
+## Platforms
+
+Witchmail itself runs on Linux, macOS and Windows (single Go binary or Docker).
+SSH targets are POSIX boxes; local-shell mode uses `bash`/`sh`, and on Windows
+it needs Git Bash (`WITCHMAIL_SHELL` can point to any POSIX shell).
+
 ## Run
 
 ```bash
@@ -44,6 +50,12 @@ docker run --rm -p 127.0.0.1:7777:7777 -v "$PWD/data:/data" witchmail
 - Targets and passwords are stored in `data/targets.json` with mode `0600`;
   there is no encryption — treat the machine as trusted.
 - SSH host keys are not verified (operator tool for throwaway CTF boxes).
+
+## Cross-compilation
+
+```bash
+make release   # dist/witchmail-{linux,darwin,windows}-{amd64,arm64}
+```
 
 ## Layout
 

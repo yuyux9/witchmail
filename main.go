@@ -124,7 +124,7 @@ func newID(n int) string {
 }
 
 type Job struct {
-	ID     string   `json:"id"`
+	ID     string `json:"id"`
 	mu     sync.Mutex
 	Lines  []string `json:"lines"`
 	Status string   `json:"status"` // running | done | failed
@@ -169,7 +169,7 @@ func (js *Jobs) create() *Job {
 	js.mu.Lock()
 	defer js.mu.Unlock()
 	j := &Job{ID: newID(6), Status: "running"}
-	js.m[ j.ID ] = j
+	js.m[j.ID] = j
 	return j
 }
 
@@ -293,7 +293,7 @@ type deployRequest struct {
 	TargetID string `json:"targetId"`
 	Tool     string `json:"tool"`
 
-	Variant  string `json:"variant"` // classic | spider
+	Variant string `json:"variant"` // classic | spider
 
 	Dir string `json:"dir"`
 
@@ -303,7 +303,7 @@ type deployRequest struct {
 	Login     string `json:"login"`
 	Password  string `json:"password"`
 
-	UsePrebuilt bool `json:"usePrebuilt"`
+	UsePrebuilt bool   `json:"usePrebuilt"`
 	FarmPass    string `json:"farmPass"`
 }
 
